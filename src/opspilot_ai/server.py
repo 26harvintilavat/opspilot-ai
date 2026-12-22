@@ -5,6 +5,7 @@ from fastmcp import FastMCP
 from opspilot_ai.core.config import load_settings
 from opspilot_ai.core.exceptions import ConfigurationError
 from opspilot_ai.core.logging import configure_logging
+from opspilot_ai.tools.health import check_server_health
 
 logger = logging.getLogger("opspilot_ai.server")
 
@@ -14,6 +15,7 @@ mcp = FastMCP(
         "A read-only cloud operations assistant designed to retrieve "
         "AWS infrastructure information and support incident investigation."
     ),
+    tools=[check_server_health],
 )
 
 
