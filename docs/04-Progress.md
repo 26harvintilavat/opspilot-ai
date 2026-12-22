@@ -110,3 +110,46 @@ Status: Completed
 - [[Exception-Handling]]
 - [[Configuration-Validation]]
 - [[ADR-003-Core-Infrastructure]]
+
+### Phase 1.6 - First MCP Tool and Automated Tests
+
+Status: Completed
+
+#### Implementation
+
+- Implemented the first diagnostic MCP tool.
+- Defined the ServerHealth Pydantic schema.
+- Registered the tool with FastMCP.
+- Added a direct health tool unit test.
+- Updated in-memory and STDIO integration tests.
+- Configured the application console entry point.
+
+#### Verification
+
+- Tool discovery verified.
+- Tool invocation verified.
+- Structured output verified.
+- Existing configuration and logging tests passed.
+- Complete automated test suite passed.
+- Ruff linting and formatting checks passed.
+
+#### Concepts Covered
+
+- MCP tool registration.
+- Tool discovery and invocation.
+- Pydantic response schemas.
+- Structured tool results.
+- Unit and integration testing.
+- Python console entry points.
+
+### Phase 1 Summary
+
+The OpsPilot foundation is complete.
+
+The project now includes a functional local MCP server, validated configuration, application logging, custom exceptions and automated testing.
+
+AWS integration remains pending.
+
+#### Next Phase
+
+Phase 2 - AWS EC2 Integration

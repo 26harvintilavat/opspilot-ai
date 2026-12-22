@@ -7,7 +7,9 @@
 - [x] 1.3 Obsidian vault and documentation
 - [x] 1.4 FastMCP server initialization
 - [x] 1.5 Configuration, logging and exceptions
-- [ ] 1.6 First MCP tool and automated tests
+- [x] 1.6 First MCP tool and automated tests
+
+Status: Completed
 
 ## Phase 2 - AWS EC2 Integration
 

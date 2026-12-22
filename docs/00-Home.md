@@ -14,10 +14,10 @@
 
 ## Current Status
 
-- Phase: 1 - Foundation
-- Last completed component: 1.5
-- Next component: 1.6
-- Branch: feature/foundation
+- Completed phase: 1 - Foundation
+- Last completed component: 1.6
+- Next phase: 2 - AWS EC2 Integration
+- Next component: 2.1
 
 ## Technical Knowledge
 
@@ -27,12 +27,15 @@
 - [[Configuration-Management]]
 - [[Application-Logging]]
 - [[Exception-Handling]]
+- [[MCP-Tool-Calling]]
+- [[Pydantic-Schemas]]
 
 ## Architecture Decisions
 
 - [[ADR-001-Modular-Monolith]]
 - [[ADR-002-FastMCP]]
 - [[ADR-003-Core-Infrastructure]]
+- [[ADR-004-MCP-Tool-Organization]]
 
 ## Recent Errors and Solutions
 

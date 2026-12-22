@@ -4,37 +4,45 @@
 
 OpsPilot AI MCP Server
 
-## Current Phase
+## Last Completed Phase
 
 Phase 1 - Foundation
 
-## Last Completed Component
+## Upcoming Phase
 
-1.5 - Configuration, Logging and Exception Handling
+Phase 2 - AWS EC2 Integration
 
-## Upcoming Component
+## First Component
 
-1.6 - First MCP Tool and Automated Tests
+2.1 - AWS Configuration and Restricted IAM Permissions
 
 ## Objectives
 
-- Understand MCP tool registration.
-- Implement the first read-only MCP tool.
-- Define its input and output schemas.
-- Verify tool discovery.
-- Verify tool invocation.
-- Add automated tool tests.
-- Complete Phase 1 verification.
-
-## Current Branch
-
-feature/foundation
+- Understand AWS programmatic access.
+- Understand IAM identities, policies and roles.
+- Configure a dedicated AWS profile.
+- Use temporary credentials where possible.
+- Establish narrowly scoped read-only permissions.
+- Verify authorized AWS account access.
+- Prepare Boto3 integration.
 
 ## Development Constraints
 
-- Preserve STDIO protocol communication.
-- Follow layered architecture.
-- Use validated configuration.
-- Log only safe operational information.
+- Do not use AWS root credentials.
+- Do not grant administrator permissions.
+- Do not hardcode AWS secrets.
+- Do not modify existing course infrastructure.
 - Keep AWS operations read-only.
-- Verify implementation before committing.
+- Monitor existing AWS budgets.
+
+## Branch Strategy
+
+Complete and merge feature/foundation into main.
+
+Create feature/aws-integration from the updated main branch before starting Phase 2.
+
+## Related Notes
+
+- [[02-Project-Roadmap]]
+- [[03-Architecture]]
+- [[04-Progress]]

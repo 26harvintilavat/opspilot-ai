@@ -101,4 +101,47 @@ Implement reusable core application infrastructure.
 
 ### Next Component
 
-1.6 - First MCP Tool and Automated Tests
+## Component 1.6 - First MCP Tool and Automated Tests
+
+### Objective
+
+Verify complete MCP tool discovery and invocation using a functional diagnostic tool.
+
+### Implementation Files
+
+- src/opspilot_ai/schemas/health.py
+- src/opspilot_ai/tools/health.py
+- src/opspilot_ai/server.py
+- tests/unit/test_health.py
+- tests/integration/test_server.py
+- pyproject.toml
+
+### Implementation
+
+- Defined a Pydantic response schema.
+- Implemented check_server_health.
+- Registered the tool with FastMCP.
+- Updated MCP discovery and invocation tests.
+- Configured the application console entry point.
+
+### Acceptance Criteria
+
+- [ ] Health tool returns structured data.
+- [ ] MCP client discovers the tool.
+- [ ] In-memory tool invocation passes.
+- [ ] STDIO tool invocation passes.
+- [ ] All automated tests pass.
+- [ ] Ruff checks pass.
+- [ ] Documentation updated.
+- [ ] Implementation committed.
+
+### Related Notes
+
+- [[MCP-Tool-Calling]]
+- [[Pydantic-Schemas]]
+- [[ADR-004-MCP-Tool-Organization]]
+- [[MCP-Tool-Registration]]
+
+### Next Phase
+
+Phase 2 - AWS EC2 Integration
