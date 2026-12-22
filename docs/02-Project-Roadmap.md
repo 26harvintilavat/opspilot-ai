@@ -6,7 +6,7 @@
 - [x] 1.2 Project structure and dependencies
 - [x] 1.3 Obsidian vault and documentation
 - [x] 1.4 FastMCP server initialization
-- [ ] 1.5 Configuration, logging and exceptions
+- [x] 1.5 Configuration, logging and exceptions
 - [ ] 1.6 First MCP tool and automated tests
 
 ## Phase 2 - AWS EC2 Integration

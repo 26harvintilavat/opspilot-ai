@@ -55,4 +55,50 @@ See [[MCP-Ping-Method-Not-Found]].
 
 ### Next Component
 
-1.5 - Configuration, Logging and Exception Handling
+## Component 1.5 - Configuration, Logging and Exceptions
+
+### Objective
+
+Implement reusable core application infrastructure.
+
+### Implementation Files
+
+- src/opspilot_ai/core/config.py
+- src/opspilot_ai/core/logging.py
+- src/opspilot_ai/core/exceptions.py
+- src/opspilot_ai/server.py
+- tests/unit/test_config.py
+- tests/unit/test_logging.py
+- .env.example
+
+### Design Decisions
+
+- Typed configuration using Pydantic Settings.
+- External configuration through environment variables.
+- Application diagnostic logging through stderr.
+- Named application logger.
+- Custom exception hierarchy.
+- Fail-fast startup validation.
+
+### Acceptance Criteria
+
+- [ ] Configuration loads successfully.
+- [ ] Environment variable overrides work.
+- [ ] Invalid configuration is rejected.
+- [ ] Application logs are directed to stderr.
+- [ ] Duplicate logging handlers are prevented.
+- [ ] Existing MCP integration tests continue to pass.
+- [ ] All automated tests pass.
+- [ ] Ruff checks pass.
+
+### Related Notes
+
+- [[Configuration-Management]]
+- [[Application-Logging]]
+- [[Exception-Handling]]
+- [[Configuration-Validation]]
+- [[ADR-003-Core-Infrastructure]]
+
+### Next Component
+
+1.6 - First MCP Tool and Automated Tests

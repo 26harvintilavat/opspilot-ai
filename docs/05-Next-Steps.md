@@ -10,49 +10,31 @@ Phase 1 - Foundation
 
 ## Last Completed Component
 
-1.4 - FastMCP Server Initialization
+1.5 - Configuration, Logging and Exception Handling
 
 ## Upcoming Component
 
-1.5 - Configuration, Logging and Exception Handling
+1.6 - First MCP Tool and Automated Tests
 
 ## Objectives
 
-- Implement centralized application settings.
-- Use Pydantic Settings for environment-based configuration.
-- Create an environment variable template.
-- Implement application logging.
-- Ensure logging is compatible with STDIO transport.
-- Implement custom application exceptions.
-- Add automated configuration and logging tests.
+- Understand MCP tool registration.
+- Implement the first read-only MCP tool.
+- Define its input and output schemas.
+- Verify tool discovery.
+- Verify tool invocation.
+- Add automated tool tests.
+- Complete Phase 1 verification.
 
-## Expected Implementation Files
-
-- src/opspilot_ai/core/config.py
-- src/opspilot_ai/core/logging.py
-- src/opspilot_ai/core/exceptions.py
-- .env.example
-
-## Development Constraints
-
-- Follow modular layered architecture.
-- Never hardcode sensitive credentials.
-- Keep infrastructure permissions read-only.
-- Avoid unrelated feature implementation.
-- Test every component before committing.
-- Preserve MCP protocol communication.
-
-## Current Git Branch
+## Current Branch
 
 feature/foundation
 
-## Blockers
+## Development Constraints
 
-None after successful Phase 1.4 verification.
-
-## Related Notes
-
-- [[02-Project-Roadmap]]
-- [[03-Architecture]]
-- [[04-Progress]]
-- [[Phase-01-Foundation]]
+- Preserve STDIO protocol communication.
+- Follow layered architecture.
+- Use validated configuration.
+- Log only safe operational information.
+- Keep AWS operations read-only.
+- Verify implementation before committing.

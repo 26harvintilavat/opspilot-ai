@@ -15,8 +15,8 @@
 ## Current Status
 
 - Phase: 1 - Foundation
-- Last completed component: 1.4
-- Next component: 1.5
+- Last completed component: 1.5
+- Next component: 1.6
 - Branch: feature/foundation
 
 ## Technical Knowledge
@@ -24,11 +24,15 @@
 - [[MCP-Architecture]]
 - [[MCP-Transports]]
 - [[Python-Module-Entry-Point]]
+- [[Configuration-Management]]
+- [[Application-Logging]]
+- [[Exception-Handling]]
 
 ## Architecture Decisions
 
 - [[ADR-001-Modular-Monolith]]
 - [[ADR-002-FastMCP]]
+- [[ADR-003-Core-Infrastructure]]
 
 ## Recent Errors and Solutions
 
