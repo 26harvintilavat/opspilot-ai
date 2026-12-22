@@ -14,9 +14,7 @@ def configure_logging(log_level: LogLevel = "INFO") -> None:
         handler.close()
 
     handler = logging.StreamHandler(sys.stderr)
-    formatter = logging.Formatter(
-        "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
-    )
+    formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
 
     handler.setFormatter(formatter)
     logger.addHandler(handler)

@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import pytest
@@ -44,8 +43,7 @@ def test_dotenv_loading(
 
     env_file = tmp_path / ".env"
     env_file.write_text(
-        "OPSPILOT_ENVIRONMENT=testing\n"
-        "OPSPILOT_LOG_LEVEL=DEBUG\n",
+        "OPSPILOT_ENVIRONMENT=testing\nOPSPILOT_LOG_LEVEL=DEBUG\n",
         encoding="utf-8",
     )
 
