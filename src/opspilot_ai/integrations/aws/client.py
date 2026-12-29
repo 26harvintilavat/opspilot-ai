@@ -6,6 +6,7 @@ from botocore.config import Config
 
 from opspilot_ai.core.config import Settings
 from opspilot_ai.core.exceptions import ConfigurationError, IntegrationError
+from opspilot_ai.integrations.aws.errors import aws_error_boundary
 from opspilot_ai.integrations.aws.session import create_aws_session
 
 SUPPORTED_SERVICES = frozenset(
@@ -61,14 +62,15 @@ class AWSClientManager:
             if cache_key in self._clients:
                 return self._clients[cache_key]
 
-            if self._session is None:
-                self._session = create_aws_session(self._settings)
+            with aws_error_boundary():
+                if self._session is None:
+                    self._session = create_aws_session(self._settings)
 
-            client = self._session.client(
-                service_name=service_name,
-                region_name=selected_region,
-                config=self._build_client_config(),
-            )
+                client = self._session.client(
+                    service_name=service_name,
+                    region_name=selected_region,
+                    config=self._build_client_config(),
+                )
 
             self._clients[cache_key] = client
 
