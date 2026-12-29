@@ -12,6 +12,7 @@ async def test_server_in_memory() -> None:
         names = [tool.name for tool in tools]
 
         assert "check_server_health" in names
+        assert "check_aws_connection" in names
 
         result = await client.call_tool(
             "check_server_health",
@@ -36,6 +37,7 @@ async def test_server_stdio() -> None:
         names = [tool.name for tool in tools]
 
         assert "check_server_health" in names
+        assert "check_aws_connection" in names
 
         result = await client.call_tool(
             "check_server_health",

@@ -1,27 +1,60 @@
 import logging
+from collections.abc import AsyncIterator
 
 from fastmcp import FastMCP
+from fastmcp.server.lifespan import lifespan
 
-from opspilot_ai.core.config import load_settings
+from opspilot_ai.core.config import Settings, load_settings
 from opspilot_ai.core.exceptions import ConfigurationError
 from opspilot_ai.core.logging import configure_logging
+from opspilot_ai.integrations.aws.client import AWSClientManager
+from opspilot_ai.tools.aws.connection import check_aws_connection
 from opspilot_ai.tools.health import check_server_health
 
 logger = logging.getLogger("opspilot_ai.server")
 
-mcp = FastMCP(
-    name="OpsPilot AI",
-    instructions=(
-        "A read-only cloud operations assistant designed to retrieve "
-        "AWS infrastructure information and support incident investigation."
-    ),
-    tools=[check_server_health],
-)
+
+def create_server(settings: Settings | None = None) -> FastMCP:
+    """Create an OpsPilot MCP server."""
+
+    @lifespan
+    async def server_lifespan(
+        server: FastMCP,
+    ) -> AsyncIterator[dict[str, object]]:
+        active_settings = load_settings() if settings is None else settings
+
+        manager = AWSClientManager(active_settings)
+
+        try:
+            yield {
+                "settings": active_settings,
+                "aws_manager": manager,
+            }
+
+        finally:
+            manager.close()
+
+    return FastMCP(
+        name="OpsPilot AI",
+        instructions=(
+            "A read-only cloud operations assistant designed to retrieve "
+            "AWS infrastructure information and support incident investigation."
+        ),
+        lifespan=server_lifespan,
+        tools=[
+            check_server_health,
+            check_aws_connection,
+        ],
+    )
+
+
+mcp = create_server()
 
 
 def main() -> None:
     try:
         settings = load_settings()
+
     except ConfigurationError as exc:
         configure_logging("ERROR")
         logger.error("%s", exc)
@@ -34,7 +67,8 @@ def main() -> None:
         settings.environment,
     )
 
-    mcp.run(transport="stdio")
+    server = create_server(settings)
+    server.run(transport="stdio")
 
 
 if __name__ == "__main__":

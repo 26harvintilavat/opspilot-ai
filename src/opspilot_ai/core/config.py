@@ -31,6 +31,11 @@ AWSProfile = Annotated[
     ),
 ]
 
+AWSPrincipalArn = Annotated[
+    str,
+    StringConstraints(pattern=r"^arn:aws:iam::[0-9]{12}:user/[A-Za-z0-9+=,.@_/-]+$"),
+]
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -74,6 +79,8 @@ class Settings(BaseSettings):
         ge=1,
         le=5,
     )
+
+    aws_expected_principal_arn: AWSPrincipalArn | None = None
 
     @model_validator(mode="after")
     def validate_aws_region(self) -> Self:
