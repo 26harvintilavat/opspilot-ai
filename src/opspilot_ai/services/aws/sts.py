@@ -1,6 +1,7 @@
 from opspilot_ai.core.config import Settings
 from opspilot_ai.integrations.aws.client import AWSClientManager
 from opspilot_ai.integrations.aws.errors import (
+    AWSFailureCode,
     AWSIntegrationError,
     aws_error_boundary,
 )
@@ -57,3 +58,25 @@ def verify_aws_connection(
         account_id_masked=f"********{expected_account[-4:]}",
         message="AWS identity verified successfully.",
     )
+
+
+def require_verified_identity(
+    manager: AWSClientManager,
+    settings: Settings,
+) -> None:
+    """Reject requests when the AWS identity cannot be verified."""
+
+    result = verify_aws_connection(
+        manager=manager,
+        settings=settings,
+    )
+
+    if result.status == "connected" and result.identity_verified:
+        return
+
+    try:
+        code = AWSFailureCode(result.error_code)
+    except ValueError:
+        code = AWSFailureCode.SDK_ERROR
+
+    raise AWSIntegrationError(code)

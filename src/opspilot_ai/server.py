@@ -9,6 +9,11 @@ from opspilot_ai.core.exceptions import ConfigurationError
 from opspilot_ai.core.logging import configure_logging
 from opspilot_ai.integrations.aws.client import AWSClientManager
 from opspilot_ai.tools.aws.connection import check_aws_connection
+from opspilot_ai.tools.aws.ec2 import (
+    get_ec2_instance,
+    get_ec2_instance_status,
+    list_ec2_instances,
+)
 from opspilot_ai.tools.health import check_server_health
 
 logger = logging.getLogger("opspilot_ai.server")
@@ -44,6 +49,9 @@ def create_server(settings: Settings | None = None) -> FastMCP:
         tools=[
             check_server_health,
             check_aws_connection,
+            list_ec2_instances,
+            get_ec2_instance,
+            get_ec2_instance_status,
         ],
     )
 

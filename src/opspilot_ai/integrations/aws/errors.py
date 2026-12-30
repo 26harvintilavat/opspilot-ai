@@ -22,6 +22,8 @@ class AWSFailureCode(StrEnum):
     INVALID_REQUEST = "AWS_INVALID_REQUEST"
     SERVICE_UNAVAILABLE = "AWS_SERVICE_UNAVAILABLE"
     SDK_ERROR = "AWS_SDK_ERROR"
+    IDENTITY_NOT_CONFIGURED = "AWS_IDENTITY_NOT_CONFIGURED"
+    IDENTITY_MISMATCH = "AWS_IDENTITY_MISMATCH"
 
 
 ERROR_MESSAGES = {
@@ -38,6 +40,10 @@ ERROR_MESSAGES = {
     AWSFailureCode.INVALID_REQUEST: "AWS rejected the request parameters.",
     AWSFailureCode.SERVICE_UNAVAILABLE: "The AWS service is temporarily unavailable.",
     AWSFailureCode.SDK_ERROR: "An unexpected AWS SDK error occurred.",
+    AWSFailureCode.IDENTITY_NOT_CONFIGURED: ("Configure the expected AWS IAM principal first."),
+    AWSFailureCode.IDENTITY_MISMATCH: (
+        "Authenticated AWS identity does not match the expected identity."
+    ),
 }
 
 
