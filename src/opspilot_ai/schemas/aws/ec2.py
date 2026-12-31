@@ -51,6 +51,9 @@ class EC2Instance(BaseModel):
     public_ip: str | None = None
     launched_at: datetime | None = None
     volume_ids: list[str] = Field(default_factory=list)
+    vpc_id: str | None = None
+    subnet_id: str | None = None
+    security_group_ids: list[str] = Field(default_factory=list)
 
 
 class EC2InstanceHealth(BaseModel):

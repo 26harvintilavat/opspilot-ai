@@ -62,6 +62,13 @@ def sample_instance():
         },
         "Tags": [{"Key": "Name", "Value": "test-server"}],
         "BlockDeviceMappings": [{"Ebs": {"VolumeId": "vol-1234567890abcdef0"}}],
+        "VpcId": "vpc-1234567890abcdef0",
+        "SubnetId": "subnet-1234567890abcdef0",
+        "SecurityGroups": [
+            {
+                "GroupId": "sg-1234567890abcdef0",
+            }
+        ],
     }
 
 
@@ -77,6 +84,11 @@ def test_list_instances(aws_setup):
     assert result.instances[0].name == "test-server"
     assert result.instances[0].state == "running"
     assert result.instances[0].volume_ids == ["vol-1234567890abcdef0"]
+    assert result.instances[0].vpc_id == ("vpc-1234567890abcdef0")
+
+    assert result.instances[0].subnet_id == ("subnet-1234567890abcdef0")
+
+    assert result.instances[0].security_group_ids == ["sg-1234567890abcdef0"]
 
 
 def test_list_instances_with_pagination(aws_setup):

@@ -16,6 +16,10 @@ async def test_server_in_memory() -> None:
         assert "list_ec2_instances" in names
         assert "get_ec2_instance" in names
         assert "get_ec2_instance_status" in names
+        assert "list_vpcs" in names
+        assert "list_subnets" in names
+        assert "list_security_groups" in names
+        assert "get_security_group" in names
 
         result = await client.call_tool(
             "check_server_health",
@@ -44,6 +48,10 @@ async def test_server_stdio() -> None:
         assert "list_ec2_instances" in names
         assert "get_ec2_instance" in names
         assert "get_ec2_instance_status" in names
+        assert "list_vpcs" in names
+        assert "list_subnets" in names
+        assert "list_security_groups" in names
+        assert "get_security_group" in names
 
         result = await client.call_tool(
             "check_server_health",

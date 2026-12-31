@@ -21,7 +21,7 @@ from opspilot_ai.schemas.aws.ec2 import (
 from opspilot_ai.services.aws.sts import require_verified_identity
 
 
-def _get_verified_client(
+def get_verified_ec2_client(
     manager: AWSClientManager,
     settings: Settings,
     region: str,
@@ -60,6 +60,9 @@ def _parse_instance(data: dict[str, Any]) -> EC2Instance:
         public_ip=data.get("PublicIpAddress"),
         launched_at=data.get("LaunchTime"),
         volume_ids=volume_ids,
+        vpc_id=data.get("VpcId"),
+        subnet_id=data.get("SubnetId"),
+        security_group_ids=[group["GroupId"] for group in data.get("SecurityGroups", [])],
     )
 
 
@@ -74,7 +77,7 @@ def list_instances(
 
     try:
         with aws_error_boundary():
-            client = _get_verified_client(manager, settings, region)
+            client = get_verified_ec2_client(manager, settings, region)
 
             params: dict[str, Any] = {
                 "MaxResults": query.page_size,
@@ -126,7 +129,7 @@ def get_instance(
 
     try:
         with aws_error_boundary():
-            client = _get_verified_client(manager, settings, region)
+            client = get_verified_ec2_client(manager, settings, region)
 
             response = client.describe_instances(
                 InstanceIds=[query.instance_id],
@@ -163,7 +166,7 @@ def get_instance_status(
 
     try:
         with aws_error_boundary():
-            client = _get_verified_client(manager, settings, region)
+            client = get_verified_ec2_client(manager, settings, region)
 
             response = client.describe_instance_status(
                 InstanceIds=[query.instance_id],

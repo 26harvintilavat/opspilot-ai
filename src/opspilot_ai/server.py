@@ -14,6 +14,12 @@ from opspilot_ai.tools.aws.ec2 import (
     get_ec2_instance_status,
     list_ec2_instances,
 )
+from opspilot_ai.tools.aws.network import (
+    get_security_group,
+    list_security_groups,
+    list_subnets,
+    list_vpcs,
+)
 from opspilot_ai.tools.health import check_server_health
 
 logger = logging.getLogger("opspilot_ai.server")
@@ -52,6 +58,10 @@ def create_server(settings: Settings | None = None) -> FastMCP:
             list_ec2_instances,
             get_ec2_instance,
             get_ec2_instance_status,
+            list_vpcs,
+            list_subnets,
+            list_security_groups,
+            get_security_group,
         ],
     )
 
