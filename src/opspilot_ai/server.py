@@ -9,6 +9,11 @@ from opspilot_ai.core.exceptions import ConfigurationError
 from opspilot_ai.core.logging import configure_logging
 from opspilot_ai.integrations.aws.client import AWSClientManager
 from opspilot_ai.tools.aws.connection import check_aws_connection
+from opspilot_ai.tools.aws.ebs import (
+    get_ebs_volume,
+    list_ebs_volumes,
+    list_instance_volumes,
+)
 from opspilot_ai.tools.aws.ec2 import (
     get_ec2_instance,
     get_ec2_instance_status,
@@ -62,6 +67,9 @@ def create_server(settings: Settings | None = None) -> FastMCP:
             list_subnets,
             list_security_groups,
             get_security_group,
+            list_ebs_volumes,
+            get_ebs_volume,
+            list_instance_volumes,
         ],
     )
 

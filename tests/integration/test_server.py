@@ -20,6 +20,9 @@ async def test_server_in_memory() -> None:
         assert "list_subnets" in names
         assert "list_security_groups" in names
         assert "get_security_group" in names
+        assert "list_ebs_volumes" in names
+        assert "get_ebs_volume" in names
+        assert "list_instance_volumes" in names
 
         result = await client.call_tool(
             "check_server_health",
@@ -52,6 +55,9 @@ async def test_server_stdio() -> None:
         assert "list_subnets" in names
         assert "list_security_groups" in names
         assert "get_security_group" in names
+        assert "list_ebs_volumes" in names
+        assert "get_ebs_volume" in names
+        assert "list_instance_volumes" in names
 
         result = await client.call_tool(
             "check_server_health",
