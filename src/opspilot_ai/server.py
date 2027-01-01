@@ -25,6 +25,11 @@ from opspilot_ai.tools.aws.network import (
     list_subnets,
     list_vpcs,
 )
+from opspilot_ai.tools.aws.s3 import (
+    get_s3_bucket_details,
+    get_s3_bucket_public_access,
+    list_s3_buckets,
+)
 from opspilot_ai.tools.health import check_server_health
 
 logger = logging.getLogger("opspilot_ai.server")
@@ -70,6 +75,9 @@ def create_server(settings: Settings | None = None) -> FastMCP:
             list_ebs_volumes,
             get_ebs_volume,
             list_instance_volumes,
+            list_s3_buckets,
+            get_s3_bucket_details,
+            get_s3_bucket_public_access,
         ],
     )
 
