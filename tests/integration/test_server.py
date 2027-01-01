@@ -13,16 +13,34 @@ async def test_server_in_memory() -> None:
 
         assert "check_server_health" in names
         assert "check_aws_connection" in names
+
+        # EC2
         assert "list_ec2_instances" in names
         assert "get_ec2_instance" in names
         assert "get_ec2_instance_status" in names
+
+        # Networking
         assert "list_vpcs" in names
         assert "list_subnets" in names
         assert "list_security_groups" in names
         assert "get_security_group" in names
+
+        # EBS
         assert "list_ebs_volumes" in names
         assert "get_ebs_volume" in names
         assert "list_instance_volumes" in names
+
+        # S3
+        assert "list_s3_buckets" in names
+        assert "get_s3_bucket_details" in names
+        assert "get_s3_bucket_public_access" in names
+
+        # CloudWatch
+        assert "get_ec2_cpu_utilization" in names
+        assert "list_cloudwatch_alarms" in names
+        assert "get_cloudwatch_alarm" in names
+
+        assert len(names) == 18
 
         result = await client.call_tool(
             "check_server_health",
@@ -48,16 +66,34 @@ async def test_server_stdio() -> None:
 
         assert "check_server_health" in names
         assert "check_aws_connection" in names
+
+        # EC2
         assert "list_ec2_instances" in names
         assert "get_ec2_instance" in names
         assert "get_ec2_instance_status" in names
+
+        # Networking
         assert "list_vpcs" in names
         assert "list_subnets" in names
         assert "list_security_groups" in names
         assert "get_security_group" in names
+
+        # EBS
         assert "list_ebs_volumes" in names
         assert "get_ebs_volume" in names
         assert "list_instance_volumes" in names
+
+        # S3
+        assert "list_s3_buckets" in names
+        assert "get_s3_bucket_details" in names
+        assert "get_s3_bucket_public_access" in names
+
+        # CloudWatch
+        assert "get_ec2_cpu_utilization" in names
+        assert "list_cloudwatch_alarms" in names
+        assert "get_cloudwatch_alarm" in names
+
+        assert len(names) == 18
 
         result = await client.call_tool(
             "check_server_health",

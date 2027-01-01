@@ -8,6 +8,11 @@ from opspilot_ai.core.config import Settings, load_settings
 from opspilot_ai.core.exceptions import ConfigurationError
 from opspilot_ai.core.logging import configure_logging
 from opspilot_ai.integrations.aws.client import AWSClientManager
+from opspilot_ai.tools.aws.cloudwatch import (
+    get_cloudwatch_alarm,
+    get_ec2_cpu_utilization,
+    list_cloudwatch_alarms,
+)
 from opspilot_ai.tools.aws.connection import check_aws_connection
 from opspilot_ai.tools.aws.ebs import (
     get_ebs_volume,
@@ -78,6 +83,9 @@ def create_server(settings: Settings | None = None) -> FastMCP:
             list_s3_buckets,
             get_s3_bucket_details,
             get_s3_bucket_public_access,
+            get_ec2_cpu_utilization,
+            list_cloudwatch_alarms,
+            get_cloudwatch_alarm,
         ],
     )
 
