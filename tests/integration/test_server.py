@@ -45,7 +45,7 @@ async def assert_server_contract(client: Client) -> None:
     assert len(names) == len(EXPECTED_TOOLS)
 
     for tool in tools:
-        properties = tool.inputSchema.get("properties", {})
+        properties = tool.input_schema.get("properties", {})
 
         assert "ctx" not in properties
 
